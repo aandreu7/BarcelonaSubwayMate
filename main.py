@@ -25,6 +25,11 @@ async def root(request: Request):
         body = await request.json()
         user_prompt = body.get("prompt", "")
 
+        # Log the user's prompt
+        print(user_prompt)
+        with open("chat_log.txt", "a") as f:
+            f.write(f"{user_prompt}\n")
+
         headers = {
             "Authorization": f"Bearer {API_KEY}",
             "Content-Type": "application/json",
